@@ -13,8 +13,28 @@ def counter(func):
 def add(a, b):
     return a + b
 
-print(add(10, 20))
+# print(add(10, 20))
+# print(add(10, 20))
+# print(add(10, 20))
 
-print(add(10, 20))
 
-print(add(10, 20))
+def bold(func):
+    def inner(*args, **kwargs):
+        print("<b>")
+        func(*args, **kwargs)
+        print("</b>")
+    return inner
+
+def paragraph(func):
+    def inner(*args, **kwargs):
+        print("<p>")
+        func(*args, **kwargs)
+        print("</p>")
+    return inner
+
+@bold
+@paragraph
+def say(name: str, age: int):
+    print(f"Hello, i'm {name.title()} and i {age} years old")
+
+say("Tyler", 23)
