@@ -17,7 +17,6 @@ def add(a, b):
 # print(add(10, 20))
 # print(add(10, 20))
 
-
 def bold(func):
     def inner(*args, **kwargs):
         print("<b>")
